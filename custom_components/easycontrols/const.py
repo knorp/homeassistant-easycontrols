@@ -18,7 +18,9 @@ INFO_FILTER_CHANGE_FLAG = 0x01
 VARIABLE_ARTICLE_DESCRIPTION = StrModbusVariable("v00000", 31)
 VARIABLE_MAC_ADDRESS = StrModbusVariable("v00002", 18)
 VARIABLE_PREHEATER_STATUS = BoolModbusVariable("v00024")
-VARIABLE_AFTERHEATER_STATUS = BoolModbusVariable("v00201")
+VARIABLE_HUMIDITY_CONTROL = IntModbusVariable("v00033", 1)
+VARIABLE_CO2_CONTROL = IntModbusVariable("v00037", 1)
+VARIABLE_VOC_CONTROL = IntModbusVariable("v00040", 1)
 VARIABLE_PARTY_MODE = BoolModbusVariable("v00094")
 VARIABLE_PARTY_MODE_DURATION = IntModbusVariable("v00091", 3)
 VARIABLE_PARTY_MODE_FAN_STAGE = IntModbusVariable("v00092", 1)
@@ -34,6 +36,8 @@ VARIABLE_TEMPERATURE_OUTSIDE_AIR = FloatModbusVariable("v00104", 7)
 VARIABLE_TEMPERATURE_SUPPLY_AIR = FloatModbusVariable("v00105", 7)
 VARIABLE_TEMPERATURE_OUTGOING_AIR = FloatModbusVariable("v00106", 7)
 VARIABLE_TEMPERATURE_EXTRACT_AIR = FloatModbusVariable("v00107", 7)
+VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT = FloatModbusVariable("v00108", 7)
+VARIABLE_TEMPERATURE_AFTERHEATER_RETURN_WATER = FloatModbusVariable("v00110", 7)
 VARIABLE_EXTERNAL_FTF_HUMIDITY_1 = FloatModbusVariable("v00111", 4)
 VARIABLE_EXTERNAL_FTF_HUMIDITY_2 = FloatModbusVariable("v00112", 4)
 VARIABLE_EXTERNAL_FTF_HUMIDITY_3 = FloatModbusVariable("v00113", 4)
@@ -66,9 +70,12 @@ VARIABLE_EXTERNAL_VOC_5 = IntModbusVariable("v00140", 4)
 VARIABLE_EXTERNAL_VOC_6 = IntModbusVariable("v00141", 4)
 VARIABLE_EXTERNAL_VOC_7 = IntModbusVariable("v00142", 4)
 VARIABLE_EXTERNAL_VOC_8 = IntModbusVariable("v00143", 4)
+VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT = FloatModbusVariable("v00146", 7)
+VARIABLE_AFTERHEATER_PROFILE = IntModbusVariable("v00201", 1)
 VARIABLE_SERIAL_NUMBER = StrModbusVariable("v00303", 16)
 VARIABLE_SUPPLY_AIR_RPM = IntModbusVariable("v00348", 4)
 VARIABLE_EXTRACT_AIR_RPM = IntModbusVariable("v00349", 4)
+VARIABLE_HOLIDAY_MODE = IntModbusVariable("v00601", 1)
 VARIABLE_FILTER_CHANGE = BoolModbusVariable("v01031")
 VARIABLE_SUPPLY_AIR_FAN_STAGE = IntModbusVariable("v01050", 1)
 VARIABLE_EXTRACT_AIR_FAN_STAGE = IntModbusVariable("v01051", 1)
@@ -85,6 +92,7 @@ VARIABLE_PERCENTAGE_PREHEATER = IntModbusVariable("v02117", 3)
 VARIABLE_PERCENTAGE_AFTERHEATER = IntModbusVariable("v02118", 3)
 VARIABLE_BYPASS = BoolModbusVariable("v02119")
 VARIABLE_HUMIDITY_EXTRACT_AIR = IntModbusVariable("v02136", 3)
+VARIABLE_INTERNAL_HUMIDITY_CONTROL = IntModbusVariable("v02142", 1)
 VARIABLE_BYPASS_FROM_DAY = IntModbusVariable("v02120", 2)
 VARIABLE_BYPASS_FROM_MONTH = IntModbusVariable("v02121", 2)
 VARIABLE_BYPASS_TO_DAY = IntModbusVariable("v02128", 2)
@@ -101,6 +109,41 @@ SERVICE_STOP_PARTY_MODE = "stop_party_mode"
 
 OPERATING_MODE_MANUAL = 1
 OPERATING_MODE_AUTO = 0
+
+OPERATING_MODES = {
+    OPERATING_MODE_AUTO: "auto",
+    OPERATING_MODE_MANUAL: "manual",
+}
+
+HOLIDAY_MODES = {
+    0: "off",
+    1: "interval",
+    2: "constant",
+}
+
+# Control mode of the external humidity (FTF), CO2 and VOC sensors.
+SENSOR_CONTROL_MODES = {
+    0: "off",
+    1: "stepped",
+    2: "stepless",
+}
+
+# The internal humidity sensor does not support stepped control,
+# so its values differ from the ones of the external sensors.
+INTERNAL_HUMIDITY_CONTROL_MODES = {
+    0: "off",
+    1: "stepless",
+}
+
+AFTERHEATER_PROFILES = {
+    0: "standard_1",
+    1: "standard_2",
+    2: "fixed_value",
+    3: "individual_1",
+    4: "individual_2",
+    5: "not_available",
+    6: "off",
+}
 
 ERRORS = {
     0x00000001: "Fan speed error «Supply air» (outside air)",

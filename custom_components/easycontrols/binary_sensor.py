@@ -19,6 +19,7 @@ from custom_components.easycontrols import get_coordinator
 from custom_components.easycontrols.const import (
     VARIABLE_BYPASS,
     VARIABLE_INFO_FILTER_CHANGE,
+    VARIABLE_PREHEATER_STATUS,
 )
 from custom_components.easycontrols.coordinator import EasyControlsDataUpdateCoordinator
 from custom_components.easycontrols.modbus_variable import BoolModbusVariable
@@ -133,6 +134,16 @@ async def async_setup_entry(
                     name=f"{coordinator.device_name} filter change",
                     icon="mdi:air-filter",
                     device_class=BinarySensorDeviceClass.PROBLEM,
+                    entity_category=EntityCategory.DIAGNOSTIC,
+                ),
+            ),
+            EasyControlBinarySensor(
+                coordinator,
+                VARIABLE_PREHEATER_STATUS,
+                BinarySensorEntityDescription(
+                    key="preheater",
+                    name=f"{coordinator.device_name} preheater",
+                    icon="mdi:radiator",
                     entity_category=EntityCategory.DIAGNOSTIC,
                 ),
             ),

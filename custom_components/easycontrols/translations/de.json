@@ -16,5 +16,60 @@
         "abort": {
             "already_configured": "Dieses Gerät wurde bereits registriert."
         }
+    },
+    "entity": {
+        "sensor": {
+            "operating_mode": {
+                "state": {
+                    "auto": "Automatisch",
+                    "manual": "Manuell"
+                }
+            },
+            "holiday_mode": {
+                "state": {
+                    "off": "Aus",
+                    "interval": "Intervall",
+                    "constant": "Konstant"
+                }
+            },
+            "internal_humidity_control": {
+                "state": {
+                    "off": "Aus",
+                    "stepless": "Stufenlos"
+                }
+            },
+            "external_humidity_control": {
+                "state": {
+                    "off": "Aus",
+                    "stepped": "Stufig",
+                    "stepless": "Stufenlos"
+                }
+            },
+            "external_co2_control": {
+                "state": {
+                    "off": "Aus",
+                    "stepped": "Stufig",
+                    "stepless": "Stufenlos"
+                }
+            },
+            "external_voc_control": {
+                "state": {
+                    "off": "Aus",
+                    "stepped": "Stufig",
+                    "stepless": "Stufenlos"
+                }
+            },
+            "afterheater_profile": {
+                "state": {
+                    "standard_1": "Standard 1",
+                    "standard_2": "Standard 2",
+                    "fixed_value": "Festwert",
+                    "individual_1": "Individuell 1",
+                    "individual_2": "Individuell 2",
+                    "not_available": "Nicht verfügbar",
+                    "off": "Aus"
+                }
+            }
+        }
     }
 }

@@ -16,5 +16,60 @@
         "abort": {
             "already_configured": "These device already registered."
         }
+    },
+    "entity": {
+        "sensor": {
+            "operating_mode": {
+                "state": {
+                    "auto": "Automatikus",
+                    "manual": "Kézi"
+                }
+            },
+            "holiday_mode": {
+                "state": {
+                    "off": "Ki",
+                    "interval": "Intervallum",
+                    "constant": "Állandó"
+                }
+            },
+            "internal_humidity_control": {
+                "state": {
+                    "off": "Ki",
+                    "stepless": "Fokozatmentes"
+                }
+            },
+            "external_humidity_control": {
+                "state": {
+                    "off": "Ki",
+                    "stepped": "Fokozatos",
+                    "stepless": "Fokozatmentes"
+                }
+            },
+            "external_co2_control": {
+                "state": {
+                    "off": "Ki",
+                    "stepped": "Fokozatos",
+                    "stepless": "Fokozatmentes"
+                }
+            },
+            "external_voc_control": {
+                "state": {
+                    "off": "Ki",
+                    "stepped": "Fokozatos",
+                    "stepless": "Fokozatmentes"
+                }
+            },
+            "afterheater_profile": {
+                "state": {
+                    "standard_1": "Standard 1",
+                    "standard_2": "Standard 2",
+                    "fixed_value": "Rögzített érték",
+                    "individual_1": "Egyéni 1",
+                    "individual_2": "Egyéni 2",
+                    "not_available": "Nem elérhető",
+                    "off": "Ki"
+                }
+            }
+        }
     }
 }
