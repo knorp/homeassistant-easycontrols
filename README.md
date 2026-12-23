@@ -54,6 +54,9 @@ The integration adds the following entities and services to Home Assistant:
     - Supply air temperature
     - Extract air temperature
     - Outgoing air temperature
+    - Outside air duct temperature
+    - Supply air duct temperature
+    - Afterheater return water temperature (disabled by default)
   - Humidity sensors:
     - Extract air relative humidity
   - External sensors:
