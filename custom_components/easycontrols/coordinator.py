@@ -16,7 +16,6 @@ from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers.event import async_call_later
 
 from custom_components.easycontrols.const import (
-    VARIABLE_AFTERHEATER_PROFILE,
     VARIABLE_ARTICLE_DESCRIPTION,
     VARIABLE_BYPASS,
     VARIABLE_BYPASS_EXTRACT_AIR_TEMPERATURE,
@@ -25,7 +24,6 @@ from custom_components.easycontrols.const import (
     VARIABLE_BYPASS_OUTDOOR_AIR_TEMPERATURE,
     VARIABLE_BYPASS_TO_DAY,
     VARIABLE_BYPASS_TO_MONTH,
-    VARIABLE_CO2_CONTROL,
     VARIABLE_ERRORS,
     VARIABLE_EXTERNAL_CO2_1,
     VARIABLE_EXTERNAL_CO2_2,
@@ -63,12 +61,9 @@ from custom_components.easycontrols.const import (
     VARIABLE_EXTRACT_AIR_RPM,
     VARIABLE_FAN_STAGE,
     VARIABLE_FILTER_CHANGE,
-    VARIABLE_HOLIDAY_MODE,
-    VARIABLE_HUMIDITY_CONTROL,
     VARIABLE_HUMIDITY_EXTRACT_AIR,
     VARIABLE_INFO_FILTER_CHANGE,
     VARIABLE_INFOS,
-    VARIABLE_INTERNAL_HUMIDITY_CONTROL,
     VARIABLE_MAC_ADDRESS,
     VARIABLE_OPERATING_MODE,
     VARIABLE_OPERATION_HOURS_AFTERHEATER,
@@ -82,7 +77,6 @@ from custom_components.easycontrols.const import (
     VARIABLE_PERCENTAGE_AFTERHEATER,
     VARIABLE_PERCENTAGE_FAN_SPEED,
     VARIABLE_PERCENTAGE_PREHEATER,
-    VARIABLE_PREHEATER_STATUS,
     VARIABLE_SERIAL_NUMBER,
     VARIABLE_SOFTWARE_VERSION,
     VARIABLE_STANDBY_MODE,
@@ -97,7 +91,6 @@ from custom_components.easycontrols.const import (
     VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT,
     VARIABLE_TEMPERATURE_SUPPLY_AIR,
     VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT,
-    VARIABLE_VOC_CONTROL,
     VARIABLE_WARNINGS,
 )
 from custom_components.easycontrols.modbus_variable import (
@@ -201,6 +194,9 @@ class EasyControlsDataUpdateCoordinator:
                 VARIABLE_TEMPERATURE_OUTSIDE_AIR,
                 VARIABLE_TEMPERATURE_OUTGOING_AIR,
                 VARIABLE_TEMPERATURE_EXTRACT_AIR,
+                VARIABLE_TEMPERATURE_AFTERHEATER_RETURN_WATER,
+                VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT,
+                VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT,
                 VARIABLE_SUPPLY_AIR_RPM,
                 VARIABLE_SUPPLY_AIR_FAN_STAGE,
                 VARIABLE_STANDBY_MODE,
@@ -266,16 +262,6 @@ class EasyControlsDataUpdateCoordinator:
                 VARIABLE_EXTERNAL_VOC_6,
                 VARIABLE_EXTERNAL_VOC_7,
                 VARIABLE_EXTERNAL_VOC_8,
-                VARIABLE_AFTERHEATER_PROFILE,
-                VARIABLE_CO2_CONTROL,
-                VARIABLE_HOLIDAY_MODE,
-                VARIABLE_HUMIDITY_CONTROL,
-                VARIABLE_INTERNAL_HUMIDITY_CONTROL,
-                VARIABLE_PREHEATER_STATUS,
-                VARIABLE_TEMPERATURE_AFTERHEATER_RETURN_WATER,
-                VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT,
-                VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT,
-                VARIABLE_VOC_CONTROL,
             ]
         ]:
             # We put the queue item with priority 1 (high) to the queue.

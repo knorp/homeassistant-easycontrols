@@ -49,8 +49,6 @@ The integration adds the following entities and services to Home Assistant:
     - Preheater percentage
     - Afterheater operation hours
     - Afterheater percentage
-    - Afterheater profile
-    - Afterheater return water temperature (disabled by default)
   - Temperature sensors:
     - Outside air temperature
     - Supply air temperature
@@ -58,18 +56,15 @@ The integration adds the following entities and services to Home Assistant:
     - Outgoing air temperature
     - Outside air duct temperature
     - Supply air duct temperature
+    - Afterheater return water temperature (disabled by default)
   - Humidity sensors:
     - Extract air relative humidity
-    - Internal humidity control (off, stepless)
   - External sensors:
     - FTF Humidity
     - FTF Temperature
     - CO₂
     - VOC
-    - Humidity, CO₂ and VOC control (off, stepped, stepless; disabled by default)
   - Operation related sensors:
-    - Operating mode (auto, manual)
-    - Holiday mode (off, interval, constant)
     - Fan speed percentage
     - Fan stage
     - Extract air fan rpm
@@ -79,7 +74,6 @@ The integration adds the following entities and services to Home Assistant:
   - Binary sensors:
     - Bypass
     - Filter change required
-    - Preheater
   - Text sensors:
     - Errors
     - Warnings

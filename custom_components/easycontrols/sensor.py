@@ -18,15 +18,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from custom_components.easycontrols import get_coordinator
 from custom_components.easycontrols.const import (
-    AFTERHEATER_PROFILES,
     ERRORS,
-    HOLIDAY_MODES,
     INFOS,
-    INTERNAL_HUMIDITY_CONTROL_MODES,
-    OPERATING_MODES,
-    SENSOR_CONTROL_MODES,
-    VARIABLE_AFTERHEATER_PROFILE,
-    VARIABLE_CO2_CONTROL,
     VARIABLE_ERRORS,
     VARIABLE_EXTERNAL_CO2_1,
     VARIABLE_EXTERNAL_CO2_2,
@@ -63,12 +56,8 @@ from custom_components.easycontrols.const import (
     VARIABLE_EXTRACT_AIR_FAN_STAGE,
     VARIABLE_EXTRACT_AIR_RPM,
     VARIABLE_FAN_STAGE,
-    VARIABLE_HOLIDAY_MODE,
-    VARIABLE_HUMIDITY_CONTROL,
     VARIABLE_HUMIDITY_EXTRACT_AIR,
     VARIABLE_INFOS,
-    VARIABLE_INTERNAL_HUMIDITY_CONTROL,
-    VARIABLE_OPERATING_MODE,
     VARIABLE_OPERATION_HOURS_AFTERHEATER,
     VARIABLE_OPERATION_HOURS_EXTRACT_AIR_FAN,
     VARIABLE_OPERATION_HOURS_PREHEATER,
@@ -87,7 +76,6 @@ from custom_components.easycontrols.const import (
     VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT,
     VARIABLE_TEMPERATURE_SUPPLY_AIR,
     VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT,
-    VARIABLE_VOC_CONTROL,
     VARIABLE_WARNINGS,
     WARNINGS,
 )
@@ -430,42 +418,6 @@ class EasyControlsSensor[T](SensorEntity):
         self.schedule_update_ha_state(False)
 
 
-class EasyControlsEnumSensor(EasyControlsSensor[int]):
-    """
-    Represents a sensor which provides a text value
-    for a variable which holds one of a fixed set of integers.
-    """
-
-    def __init__(
-        self: Self,
-        coordinator: EasyControlsDataUpdateCoordinator,
-        variable: IntModbusVariable,
-        values: dict[int, str],
-        description: SensorEntityDescription,
-    ):
-        """
-        Initialize a new instance of `EasyControlsEnumSensor` class.
-
-        Args:
-            coordinator:
-                The coordinator instance.
-            variable:
-                The Modbus variable.
-            values:
-                The dictionary which holds the variable value as the key and
-                the related state as the value. If the variable has a value
-                which is not in the dictionary, the sensor will be set to unavailable.
-            description:
-                The sensor entity description.
-
-        """
-        super().__init__(coordinator, variable, description)
-        self._values = values
-
-    def _value_updated(self: Self, value: int | None) -> None:
-        super()._value_updated(self._values.get(value))
-
-
 async def async_setup_entry(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
@@ -600,6 +552,49 @@ async def async_setup_entry(
                     device_class=SensorDeviceClass.TEMPERATURE,
                     state_class=SensorStateClass.MEASUREMENT,
                     entity_category=EntityCategory.DIAGNOSTIC,
+                ),
+                maximum=9999,
+            ),
+            EasyControlsSensor(
+                coordinator,
+                VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT,
+                SensorEntityDescription(
+                    key="outside_air_duct_temperature",
+                    name=f"{coordinator.device_name} outside air duct temperature",
+                    icon="mdi:thermometer",
+                    native_unit_of_measurement="°C",
+                    device_class=SensorDeviceClass.TEMPERATURE,
+                    state_class=SensorStateClass.MEASUREMENT,
+                    entity_category=EntityCategory.DIAGNOSTIC,
+                ),
+                maximum=9999,
+            ),
+            EasyControlsSensor(
+                coordinator,
+                VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT,
+                SensorEntityDescription(
+                    key="supply_air_duct_temperature",
+                    name=f"{coordinator.device_name} supply air duct temperature",
+                    icon="mdi:thermometer",
+                    native_unit_of_measurement="°C",
+                    device_class=SensorDeviceClass.TEMPERATURE,
+                    state_class=SensorStateClass.MEASUREMENT,
+                    entity_category=EntityCategory.DIAGNOSTIC,
+                ),
+                maximum=9999,
+            ),
+            EasyControlsSensor(
+                coordinator,
+                VARIABLE_TEMPERATURE_AFTERHEATER_RETURN_WATER,
+                SensorEntityDescription(
+                    key="afterheater_return_water_temperature",
+                    name=f"{coordinator.device_name} afterheater return water temperature",
+                    icon="mdi:thermometer",
+                    native_unit_of_measurement="°C",
+                    device_class=SensorDeviceClass.TEMPERATURE,
+                    state_class=SensorStateClass.MEASUREMENT,
+                    entity_category=EntityCategory.DIAGNOSTIC,
+                    entity_registry_enabled_default=False,
                 ),
                 maximum=9999,
             ),
@@ -868,150 +863,6 @@ async def async_setup_entry(
                     name=f"{coordinator.device_name} information",
                     icon="mdi:information-outline",
                     entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-            ),
-            EasyControlsSensor(
-                coordinator,
-                VARIABLE_TEMPERATURE_OUTSIDE_AIR_DUCT,
-                SensorEntityDescription(
-                    key="outside_air_duct_temperature",
-                    name=f"{coordinator.device_name} outside air duct temperature",
-                    icon="mdi:thermometer",
-                    native_unit_of_measurement="°C",
-                    device_class=SensorDeviceClass.TEMPERATURE,
-                    state_class=SensorStateClass.MEASUREMENT,
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-                maximum=9999,
-            ),
-            EasyControlsSensor(
-                coordinator,
-                VARIABLE_TEMPERATURE_SUPPLY_AIR_DUCT,
-                SensorEntityDescription(
-                    key="supply_air_duct_temperature",
-                    name=f"{coordinator.device_name} supply air duct temperature",
-                    icon="mdi:thermometer",
-                    native_unit_of_measurement="°C",
-                    device_class=SensorDeviceClass.TEMPERATURE,
-                    state_class=SensorStateClass.MEASUREMENT,
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-                maximum=9999,
-            ),
-            EasyControlsSensor(
-                coordinator,
-                VARIABLE_TEMPERATURE_AFTERHEATER_RETURN_WATER,
-                SensorEntityDescription(
-                    key="afterheater_return_water_temperature",
-                    name=f"{coordinator.device_name} afterheater return water temperature",
-                    icon="mdi:thermometer",
-                    native_unit_of_measurement="°C",
-                    device_class=SensorDeviceClass.TEMPERATURE,
-                    state_class=SensorStateClass.MEASUREMENT,
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                    entity_registry_enabled_default=False,
-                ),
-                maximum=9999,
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_OPERATING_MODE,
-                OPERATING_MODES,
-                SensorEntityDescription(
-                    key="operating_mode",
-                    translation_key="operating_mode",
-                    name=f"{coordinator.device_name} operating mode",
-                    icon="mdi:cog",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(OPERATING_MODES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_HOLIDAY_MODE,
-                HOLIDAY_MODES,
-                SensorEntityDescription(
-                    key="holiday_mode",
-                    translation_key="holiday_mode",
-                    name=f"{coordinator.device_name} holiday mode",
-                    icon="mdi:beach",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(HOLIDAY_MODES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_INTERNAL_HUMIDITY_CONTROL,
-                INTERNAL_HUMIDITY_CONTROL_MODES,
-                SensorEntityDescription(
-                    key="internal_humidity_control",
-                    translation_key="internal_humidity_control",
-                    name=f"{coordinator.device_name} internal humidity control",
-                    icon="mdi:water-percent",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(INTERNAL_HUMIDITY_CONTROL_MODES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_AFTERHEATER_PROFILE,
-                AFTERHEATER_PROFILES,
-                SensorEntityDescription(
-                    key="afterheater_profile",
-                    translation_key="afterheater_profile",
-                    name=f"{coordinator.device_name} afterheater profile",
-                    icon="mdi:radiator",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(AFTERHEATER_PROFILES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                ),
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_HUMIDITY_CONTROL,
-                SENSOR_CONTROL_MODES,
-                SensorEntityDescription(
-                    key="external_humidity_control",
-                    translation_key="external_humidity_control",
-                    name=f"{coordinator.device_name} external humidity control",
-                    icon="mdi:water-percent",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(SENSOR_CONTROL_MODES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                    entity_registry_enabled_default=False,
-                ),
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_CO2_CONTROL,
-                SENSOR_CONTROL_MODES,
-                SensorEntityDescription(
-                    key="external_co2_control",
-                    translation_key="external_co2_control",
-                    name=f"{coordinator.device_name} external CO₂ control",
-                    icon="mdi:molecule-co2",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(SENSOR_CONTROL_MODES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                    entity_registry_enabled_default=False,
-                ),
-            ),
-            EasyControlsEnumSensor(
-                coordinator,
-                VARIABLE_VOC_CONTROL,
-                SENSOR_CONTROL_MODES,
-                SensorEntityDescription(
-                    key="external_voc_control",
-                    translation_key="external_voc_control",
-                    name=f"{coordinator.device_name} external VOC control",
-                    icon="mdi:air-filter",
-                    device_class=SensorDeviceClass.ENUM,
-                    options=list(SENSOR_CONTROL_MODES.values()),
-                    entity_category=EntityCategory.DIAGNOSTIC,
-                    entity_registry_enabled_default=False,
                 ),
             ),
             EasyControlsAirFlowRateSensor(coordinator),
